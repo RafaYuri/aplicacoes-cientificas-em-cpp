@@ -54,3 +54,38 @@ Complexo Complexo::operator*=(const Complexo& z)
     return *this;
 }
 
+Complexo Complexo::operator/(const Complexo& z) const
+{
+    double denominador = z.x * z.x + z.y * z.y;
+
+    if (denominador == 0.0)
+    {
+        std::cerr << "Erro: Divisão por zero." << std::endl;
+        return Complexo(0.0, 0.0);
+    }
+
+    Complexo quociente;
+    quociente.x = (x * z.x + y * z.y) / denominador;
+    quociente.y = (-x * z.y + y * z.x) / denominador;
+    return quociente;
+}
+
+Complexo Complexo::operator/=(const Complexo& z)
+{
+    double denominador = z.x * z.x + z.y * z.y;
+
+    if (denominador == 0.0)
+    {
+        std::cerr << "Erro: Divisão por zero." << std::endl;
+        x = 0.0;
+        y = 0.0;
+        return *this;
+    }
+
+    double quocienteX = (x * z.x + y * z.y) / denominador;
+    double quocienteY = (-x * z.y + y * z.x) / denominador;
+    x = quocienteX;
+    y = quocienteY;
+    return *this;
+}
+
