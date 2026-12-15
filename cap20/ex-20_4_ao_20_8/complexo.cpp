@@ -89,3 +89,32 @@ Complexo Complexo::operator/=(const Complexo& z)
     return *this;
 }
 
+Complexo& Complexo::operator=(const Complexo& z)
+{
+    if (this != &z)
+    {
+        x = z.x;
+        y = z.y;
+    }
+    return *this;
+}
+
+void Complexo::setX(double x)
+{
+    this->x = x;
+}
+
+void Complexo::setY(double y)
+{
+    this->y = y;
+}
+
+double Complexo::getX() const
+{
+    return x;
+}
+
+double Complexo::getY() const
+{
+    return y;
+}
